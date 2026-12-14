@@ -121,6 +121,13 @@ figure.home-portrait {
   margin-bottom: 0;
 }
 
+// Office address: a margin note under the portrait. It follows the links line
+// in the markup, so on phones it drops into the column under that line.
+address.home-address {
+  margin-top: 1.4rem;
+  font-style: normal;
+}
+
 // Bio: the first line opens as a Tufte "new thought".
 .home-bio {
   p:first-child { margin-top: 2.2rem; }
@@ -358,6 +365,8 @@ p.cv-detail { margin-top: 0.3rem; }
   }
 
   h1.home-name { font-size: 2.6rem; }
+
+  address.home-address { margin-top: 1rem; }
 
   table.skills-table { width: 90%; max-width: 90%; }
 }
