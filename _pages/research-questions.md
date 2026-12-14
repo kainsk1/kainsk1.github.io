@@ -2,131 +2,72 @@
 title: Research Questions
 permalink: /questions/
 layout: default
+published: false   # hidden for now; see the Questions line in _config.yml
 ---
 
-<script>MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] } };</script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
 <h1 class="page-title">Research Questions</h1>
-<p class="page-lede" data-i18n="questions.lede">Questions I find myself thinking about. Some might be new, some I need to explore more, and some are probably plain wrong.</p>
+{% include site-nav.html %}
+<p class="subtitle" data-i18n="questions.lede">Questions I find myself thinking about. Some might be new, some I need to explore more, and some are probably plain wrong.</p>
+
+<!-- These themes come from the motivation letter (Dec 2026), kept in its wording.
+     The displayed text comes from assets/js/i18n.js; keep both in sync.
+     No maths here now, so MathJax is not loaded; add its two <script> tags back
+     (as in the posts) if a question needs $…$. -->
 
 <div class="rq-section">
-  <h2 class="rq-theme" data-i18n="questions.theme0.title">State-Dependent Exploration in Reinforcement Learning</h2>
-  <p class="rq-theme-desc" data-i18n="questions.theme0.desc">
-    Most exploration strategies use fixed schedules (ε-greedy, annealed entropy) that are agnostic to what the agent has already learned. What if the decision to explore were driven by a state-dependent threshold inferred from a warm-up phase, generalising gracefully to unseen states?
+  <h2 class="rq-theme" data-i18n="questions.dist.title">Sample Efficient Learning of Distributions</h2>
+  <p class="rq-theme-desc" data-i18n="questions.dist.desc">
+    In agent-to-agent learning, often each agent does not have access to the distribution of the other.
   </p>
 
   <ol class="rq-list">
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q0a">
-        <strong>Warm-up-derived adaptive thresholds.</strong>
-        UCB-style methods set $T(s) = Q(s) + \lambda \cdot \sigma_Q(s)$ globally. The open question is whether a threshold learned during a warm-up phase in environment E can serve as a structured prior for later interaction: exploit when $Q(s, a) \geq T(s)$, explore when $Q(s, a) < T(s)$. Does this warm-up prior give a meaningful advantage over a UCB baseline that has no such phase?
-      </span>
+      <span class="rq-q" data-i18n="questions.dist.q1">Consider black-box distillation where the student does not have access to the teacher's distribution. Standard offline learning with teacher-generated synthetic data works, but requires a large corpus and doesn't benefit from the dense signal of KL-based distillation using logits, as in current <a href="https://arxiv.org/abs/2306.13649">on-policy distillation</a> methods.</span>
     </li>
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q0b">
-        <strong>Nearest-neighbour generalisation for unseen states.</strong>
-        For states never visited during warm-up, the threshold can be approximated via a nearest-neighbour lookup: $\text{Explore}(s) = \mathbb{1}[Q(s,a) < T(\text{NN}(s))]$. How does the choice of distance metric in state space affect the quality of this generalisation, and does it outperform learned uncertainty estimates (e.g. ensemble disagreement, epistemic uncertainty from Bayesian Q-networks)?
-      </span>
-    </li>
-    <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q0c">
-        <strong>Interaction with plasticity loss.</strong>
-        If the agent's Q-function degrades over time (loss of plasticity), the warm-up threshold table becomes stale. Can the threshold be updated incrementally — and does this create a feedback loop where exploration recovers plasticity, which in turn improves the threshold estimates?
-      </span>
+      <span class="rq-q" data-i18n="questions.dist.q2">I want to understand the dynamics of multi-teacher distillation methods like <a href="https://arxiv.org/abs/2606.30406">MOPD</a>, how the order of teacher training could impact what capabilities are learned and what are hard to learn in reverse-KL settings, <a href="https://arxiv.org/abs/2601.20802">self-distillation</a> and how their entropy is affected compared to standard RLVR and OPD methods, and how to overcome these issues.</span>
     </li>
   </ol>
 </div>
 
-<div class="rq-divider"></div>
+<hr class="slender rq-divider">
 
 <div class="rq-section">
-  <h2 class="rq-theme" data-i18n="questions.theme1.title">Molecule–Language Alignment Without Paired Data</h2>
-  <p class="rq-theme-desc" data-i18n="questions.theme1.desc">
-    We have millions of molecules with computable properties (via RDKit, docking, ADMET tools), but paired text–molecule data is scarce compared to image–text corpora. The open question is how to leverage the abundant unlabelled chemical data to improve language-conditioned generation.
+  <h2 class="rq-theme" data-i18n="questions.opp.title">Opponent-Aware Learning</h2>
+  <p class="rq-theme-desc" data-i18n="questions.opp.desc">
+    Humans are opponent-aware learners and excel in social interactions. We cooperate when necessary and act selfishly when there is obvious payoff based on our beliefs of opponents.
   </p>
 
   <ol class="rq-list">
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q1">
-        <strong>Self-supervised representations as a bridge.</strong>
-        Contrastive learning can pull together structurally similar molecules and push apart dissimilar ones — learning an embedding space without any text labels. The objective is $\mathcal{L} = -\log\dfrac{\exp(\text{sim}(z_i, z_j)/\tau)}{\sum_k \exp(\text{sim}(z_i, z_k)/\tau)}$. Can representations trained this way transfer to text-conditioned generation, closing the data-scarcity gap?
-      </span>
+      <span class="rq-q" data-i18n="questions.opp.q1">Opponent-shaping methods try to do this by shaping how the opponent makes decisions. The main problem is that this requires access to the opponent's policy, or at least enough assumptions to shape it to cooperate. I want to explore methods that are truly aware of their opponents by inferring their opponent's “mind”.</span>
     </li>
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q2">
-        <strong>Curriculum learning over chemical space.</strong>
-        Not all molecules are equally informative at every stage of training. Can Fisher information ($I(\theta) = \mathbb{E}[\nabla_\theta \log p_\theta(x)\, \nabla_\theta \log p_\theta(x)^\top]$) or a similar complexity measure serve as a curriculum signal — ordering pretext tasks or datasets so the model builds from simple scaffolds to complex polycyclic structures?
-      </span>
+      <span class="rq-q" data-i18n="questions.opp.q2">Looking at this problem from a probabilistic inference lens is very useful. It lets us make as few assumptions as possible and provides powerful tools for understanding the dynamics of such systems from first principles.</span>
     </li>
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q3">
-        <strong>Recursive reasoning in latent chemical space.</strong>
-        Language models reason better when they can think step-by-step. Can a model iteratively refine a molecular latent vector $z_{t+1} = f(z_t, c)$ conditioned on text $c$ before decoding — analogous to chain-of-thought but operating over a continuous chemical manifold? Gated attention or a SteerViT-style mechanism could mediate this.
-      </span>
-    </li>
-    <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q4">
-        <strong>Structured reasoning languages for chemistry.</strong>
-        Natural language is ambiguous; SMILES is opaque. Can expressing molecular reasoning in a logically structured language (Lean-style proofs, symbolic reaction rules, or a functional EML-based representation) improve faithfulness of text-to-molecule generation and enable formal verification of molecular properties?
-      </span>
+      <span class="rq-q" data-i18n="questions.opp.q3">I plan to continue in this direction by modelling multi-level theory-of-mind agents to understand the dynamics through probabilistic inference better.</span>
     </li>
   </ol>
 </div>
 
-<div class="rq-divider"></div>
+<hr class="slender rq-divider">
 
 <div class="rq-section">
-  <h2 class="rq-theme" data-i18n="questions.theme2.title">Plasticity &amp; Continual Learning</h2>
-  <p class="rq-theme-desc" data-i18n="questions.theme2.desc">
-    Why do neural networks lose their ability to learn from new data over time, and can evolutionary or biological principles restore that capacity?
+  <h2 class="rq-theme" data-i18n="questions.pi.title">Probabilistic Inference as Common Language</h2>
+  <p class="rq-theme-desc" data-i18n="questions.pi.desc">
+    We can formulate many existing RL methods from a probabilistic inference lens.
   </p>
 
   <ol class="rq-list">
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q5">What is the mechanistic relationship between dead neurons, rank collapse, and loss of plasticity? Does fixing one necessarily fix the others?</span>
+      <span class="rq-q" data-i18n="questions.pi.q1">Softmax policies come from soft Bellman backups (<a href="https://arxiv.org/abs/1805.00909">Levine, 2018</a>), value iteration is message passing, and a policy network is an amortised planner. This perspective gives us access to probability-theory toolkits to better analyse and understand these system dynamics.</span>
     </li>
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q6">Evolutionary algorithms can periodically reinitialise or mutate weights. Is there an efficient, differentiable analogue that preserves useful representations while recovering gradient diversity?</span>
+      <span class="rq-q" data-i18n="questions.pi.q2">Seen this way, RL post-training is the reference policy reweighted by the reward, which explains why it tends to sharpen on a few modes.</span>
     </li>
     <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q7">Does plasticity loss in RL agents follow the same dynamics as in supervised learners, or does the non-stationarity of the target distribution introduce qualitatively different failure modes?</span>
-    </li>
-  </ol>
-</div>
-
-<div class="rq-divider"></div>
-
-<div class="rq-section">
-  <h2 class="rq-theme" data-i18n="questions.theme3.title">Online RL for LLMs via Multi-Agent Interaction</h2>
-  <p class="rq-theme-desc" data-i18n="questions.theme3.desc">
-    Standard LLM training is offline. What if agents could learn in real time from interactions with other agents — selectively reinforcing or suppressing parts of their own responses without explicit human reward labels?
-  </p>
-
-  <ol class="rq-list">
-    <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q8">
-        <strong>Selective per-response gradient updates.</strong>
-        Rather than applying a scalar reward to the entire response, can an agent apply a signed update mask $M_t \in \{-1, 0, +1\}$ to individual response segments — doing gradient descent on parts it judges poor ("say less of this") and gradient ascent on parts it judges good ("learn to do more of this")? How should $M_t$ be decided, and can it be learned?
-      </span>
-    </li>
-    <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q9">
-        <strong>Preventing sycophantic collapse.</strong>
-        When the gradient signal is social, agents may converge on agreeable responses rather than correct ones. What constraints or divergence penalties prevent collapse? Is there a diversity-preserving intrinsic motivation — analogous to a survival drive — that keeps agents from optimising purely for social approval?
-      </span>
-    </li>
-    <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q10">
-        <strong>Evolution of interaction dynamics.</strong>
-        As agents co-adapt, do their update patterns show interpretable structure — specialisation, negotiation, disagreement resolution? Monitoring gradient norms and update directions over time may reveal whether the agents are learning complementary or redundant roles.
-      </span>
-    </li>
-    <li class="rq-item">
-      <span class="rq-q" data-i18n="questions.q11">
-        <strong>Measurable outcomes.</strong>
-        Does this form of online multi-agent RL improve reasoning quality, social behaviour, conflict resolution, or performance on conversation benchmarks? What is the right evaluation protocol for a training regime with no fixed offline dataset?
-      </span>
+      <span class="rq-q" data-i18n="questions.pi.q3"><a href="https://arxiv.org/abs/2406.14662">AdAlign</a> approximates the opponent policy by dropping the normaliser, which could perhaps be better approximated by using methods like Gibbs sampling or MCMC.</span>
     </li>
   </ol>
 </div>

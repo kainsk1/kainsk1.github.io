@@ -1,0 +1,363 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   _home.scss — homepage (index.html) and the standalone /publications/ and
+   /projects/ pages, which share the same components.
+
+   Everything sits on the tufte-jekyll grid from _tufte-base.scss: text in the
+   55% main column, metadata (years, status, dates, tags) in the right margin.
+   Margin items use .margin-meta instead of .marginnote so that they stay
+   visible on phones (as a small label line) rather than hiding behind ⊕.
+   ───────────────────────────────────────────────────────────────────────── */
+
+$home-mobile: 760px; // matches the base stylesheet's margin-collapse point
+
+// Old-style (hanging) figures, as in Tufte's books.
+%oldstyle { font-family: "et-book-roman-old-style", var(--serif); }
+
+/* ── Margin metadata ────────────────────────────────────────────────────── */
+
+// Same geometry as .sidenote/.marginnote: must sit inside a 55%-wide block.
+.margin-meta {
+  float: right;
+  clear: right;
+  margin-right: -60%;
+  width: 50%;
+  margin-top: 0;
+  margin-bottom: 0;
+  position: relative;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+
+// Whitespace, not rules, separates the sections of the long homepage.
+.page-section {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.page-section::after {           // keep margin floats inside their section
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.page-section > h2.section-heading {
+  margin-top: 4.2rem;
+  margin-bottom: 0;
+}
+
+p.section-lede {
+  font-style: italic;
+  margin-top: 0.7rem;
+  color: var(--muted);
+}
+
+// On the standalone pages the lede follows the page h1 as a Tufte subtitle.
+p.subtitle.section-lede {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  margin-top: 0;
+  color: var(--fg);
+}
+
+p.section-more {
+  margin-top: 2.4rem;
+  font-style: italic;
+  clear: both;
+}
+
+/* ── About ──────────────────────────────────────────────────────────────── */
+
+.home-intro {
+  width: 55%;
+  padding-top: 1.2rem;
+
+  p { width: auto; }
+}
+
+h1.home-name {
+  font-size: 3rem;
+  line-height: 1.1;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+p.subtitle.home-affil {
+  margin-top: 0.8rem;
+  margin-bottom: 0;
+  font-size: 1.6rem;
+  line-height: 1.35;
+}
+
+// Portrait in the margin, level with the name.
+figure.home-portrait {
+  float: right;
+  clear: right;
+  margin: 0.4rem -60% 0 0;
+  width: 50%;
+  max-width: none;
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 11rem;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+}
+
+// Under the name: contact and site links in one line (_includes/site-nav.html,
+// styled in _site-chrome.scss).
+.home-intro nav.site-nav {
+  width: auto;
+  margin-top: 1rem;
+  margin-bottom: 0;
+}
+
+// Bio: the first line opens as a Tufte "new thought".
+.home-bio {
+  p:first-child { margin-top: 2.2rem; }
+  p:first-child::first-line {
+    font-variant: small-caps;
+    letter-spacing: 0.04em;
+  }
+
+  // Emphasis in Tufte's books is italic, not bold.
+  strong {
+    font-weight: normal;
+    font-style: italic;
+  }
+}
+
+/* ── News ───────────────────────────────────────────────────────────────── */
+
+.news p.news-item { margin-top: 1rem; }
+.news p.news-item:first-child { margin-top: 1.4rem; }
+
+.news-date {
+  @extend %oldstyle;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-size: 1.12em;
+  margin-right: 0.35em;
+}
+
+/* ── Research entries ───────────────────────────────────────────────────── */
+
+.pub {
+  clear: right;
+  margin-top: 2.6rem;
+
+  p { margin-top: 0; }
+}
+
+.pubs .pub:first-child { margin-top: 2rem; }
+
+p.pub-title {
+  font-style: italic;
+  font-size: 1.6rem;
+  line-height: 2.2rem;
+
+  > a { color: var(--contrast); text-decoration: none; }
+  > a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+}
+
+.pub-meta {
+  margin-top: 0.3rem;           // level the label with the title's first line
+}
+
+.pub-year { @extend %oldstyle; font-size: 1.15em; color: var(--fg); }
+
+.pub-badge {
+  font-variant: all-small-caps;
+  letter-spacing: 0.1em;
+  margin-left: 0.35em;
+}
+.pub-badge.badge-ongoing { color: var(--contrast); }
+
+p.pub-byline {
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+  line-height: 1.9rem;
+  color: var(--muted);
+}
+
+.pub-authors .me { color: var(--fg); }
+.pub-venue { font-style: italic; }
+
+p.pub-note {
+  margin-top: 0.6rem;
+
+  strong { font-weight: normal; font-style: italic; }
+  .num { @extend %oldstyle; }
+}
+
+p.pub-links {
+  margin-top: 0.35rem;
+  font-size: 1.3rem;
+
+  a {
+    color: var(--contrast);
+    text-decoration: none;
+    font-variant: small-caps;
+    letter-spacing: 0.08em;
+  }
+  a + a { margin-left: 1.1em; }
+  a:hover, a:focus-visible { color: var(--fg); }
+}
+
+/* ── Projects ───────────────────────────────────────────────────────────── */
+
+.project {
+  clear: right;
+  margin-top: 2.4rem;
+}
+
+.projects .project:first-child { margin-top: 2rem; }
+
+h3.project-title {
+  width: 55%;                   // the margin tags are floated out of this block
+  margin-top: 0;
+  font-size: 1.6rem;
+  line-height: 2.2rem;
+
+  a { color: var(--contrast); text-decoration: none; }
+  a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+}
+
+p.project-desc { margin-top: 0.3rem; }
+
+// Tags use the same serif margin style as the research years. The list is
+// nowrap and breaks only at the <wbr> after each "·", so a hyphenated tag is
+// never split and a wrapped line never opens with a separator.
+.margin-meta.tags {
+  margin-top: 0.3rem;           // level with the title's first line
+  white-space: nowrap;
+}
+
+/* ── Skills: booktabs ───────────────────────────────────────────────────── */
+
+table.skills-table {
+  width: 55%;
+  max-width: 55%;
+  margin-top: 1.8rem;
+
+  tbody th {
+    border-bottom: 0;
+    white-space: nowrap;
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+    padding: 0.5ex 1.4em 0.5ex 0.5em;
+    vertical-align: baseline;
+  }
+
+  tbody tr:first-child th { padding-top: 0.9ex; }
+  tbody tr:last-child th,
+  tbody tr:last-child td { padding-bottom: 0.9ex; }
+
+  td {
+    font-size: 1.3rem;
+    padding-top: 0.5ex;
+    padding-bottom: 0.5ex;
+  }
+  tbody tr:first-child td { padding-top: 0.9ex; }
+
+  th, td { line-height: 1.75; }
+
+  em.featured { font-style: italic; }
+}
+
+/* ── Education / Experience ─────────────────────────────────────────────── */
+
+.cv-entry {
+  width: 55%;
+  clear: right;
+  margin-top: 2.4rem;
+
+  p { width: auto; margin-top: 0; }
+}
+
+h2 + .cv-entry { margin-top: 2rem; }
+
+.margin-meta.cv-when {
+  @extend %oldstyle;
+  font-size: 1.25rem;
+  margin-top: 0.3rem;
+  color: var(--fg);
+}
+
+h3.cv-title {
+  margin-top: 0;
+  font-size: 1.6rem;
+  line-height: 2.2rem;
+}
+
+p.cv-org {
+  margin-top: 0.15rem;
+  font-size: 1.25rem;
+  line-height: 1.9rem;
+  color: var(--muted);
+}
+
+p.cv-detail { margin-top: 0.3rem; }
+
+// Role highlights: a plain list that fills the entry's column (the base
+// ul is 45% wide, which inside a 55% entry would squeeze it to a sliver).
+.cv-entry ul.cv-points {
+  width: auto;
+  margin: 0.3rem 0 0;
+  padding-left: 1.2em;
+  padding-right: 0;
+
+  li { padding-right: 0; }
+}
+
+/* ── Narrow screens: margin collapses; metadata becomes a label line ───── */
+
+@media (max-width: $home-mobile) {
+  .margin-meta {
+    float: none;
+    display: block;
+    width: auto;
+    margin: 0 0 0.1rem 0;
+    font-family: var(--sans);
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+
+  .margin-meta.cv-when,
+  .pub-year {
+    font-family: var(--sans);
+    font-size: 1.2rem;
+    color: var(--muted);
+  }
+
+  // Small caps get too small at phone sizes; use slightly reduced capitals.
+  .pub-badge {
+    font-variant: normal;
+    font-size: 0.85em;
+    margin-left: 0.25em;
+  }
+
+  .home-intro, .cv-entry, h3.project-title { width: 90%; }
+
+  // Portrait stays visible: small, beside the name.
+  figure.home-portrait {
+    width: 7.5rem;
+    margin: 0.2rem 0 0.6rem 1.2rem;
+
+    img { max-width: none; }
+  }
+
+  h1.home-name { font-size: 2.6rem; }
+
+  table.skills-table { width: 90%; max-width: 90%; }
+}

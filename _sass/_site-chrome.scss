@@ -1,0 +1,141 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Site chrome — the links line under each title, and the footer.
+   There is no top bar: the site's links and the language/theme buttons sit
+   in one line of red small caps under the page title
+   (_includes/site-nav.html). On the homepage that line also carries the
+   contact links.
+   ───────────────────────────────────────────────────────────────────────── */
+
+// With no bar above it, the page needs some headroom of its own.
+main > article { padding-top: 4rem; }
+
+nav.site-nav {
+  display: flow-root;          // holds the floated buttons
+  width: 55%;
+  margin: -0.6rem 0 1.4rem;   // tucked up under the title
+  font-size: 1.4rem;
+  line-height: 2rem;
+}
+
+nav.site-nav a {
+  color: var(--contrast);
+  text-decoration: none;
+  font-variant: small-caps;
+  text-transform: lowercase;   // so "CV" matches the rest
+  letter-spacing: 0.08em;
+  white-space: nowrap;         // lines break only after a dot (the <wbr>s)
+}
+nav.site-nav a:hover { color: var(--fg); }
+
+// The page you are on is set in ink rather than red.
+nav.site-nav a[aria-current="page"] { color: var(--fg); }
+
+nav.site-nav .sep {
+  color: var(--faint);
+  margin: 0 0.55em;
+}
+
+// Language and theme buttons. Floated right, so they end the links' last
+// row when it has room and drop under it, still on the right, when not.
+.site-nav-controls {
+  float: right;
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  margin-left: 1.6rem;
+}
+
+.site-nav-controls button {
+  font: inherit;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+  color: var(--contrast);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.site-nav-controls button:hover { color: var(--fg); }
+#theme-toggle { letter-spacing: 0; }
+
+nav.site-nav a:focus-visible,
+.site-nav-controls button:focus-visible {
+  outline: 1px solid var(--contrast);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  main > article { padding-top: 2rem; }
+  nav.site-nav { width: 90%; }
+
+  // Larger, invisible hit areas for thumbs; the negative margins cancel the
+  // padding so the layout doesn't move.
+  nav.site-nav a,
+  .site-nav-controls button {
+    padding: 0.6rem 0.3rem;
+    margin: -0.6rem -0.3rem;
+  }
+}
+
+/* Footer */
+footer.site-footer {
+  margin-top: 2rem;
+  padding-bottom: 2.5rem;
+}
+
+footer.site-footer ul.footer-links,
+footer.site-footer .credits {
+  width: auto;
+  list-style: none;
+  text-align: center;
+  margin: 0 auto;
+  padding: 0;
+}
+
+footer.site-footer ul.footer-links { font-size: 1.6rem; }
+
+footer.site-footer ul.footer-links li {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+// Padding on the inline link (not the li) widens the tap target; vertical
+// padding on an inline box doesn't change the line's height.
+footer.site-footer ul.footer-links a {
+  padding: 0.6rem 0.3rem;
+  color: var(--contrast);
+  text-decoration: none;
+}
+footer.site-footer ul.footer-links a:hover { color: var(--fg); }
+
+footer.site-footer .credits {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.9;
+  padding: 1rem 0;
+  color: var(--fg);
+}
+
+// Gill Sans's centred dot has lopsided sidebearings; borrow the serif one.
+footer.site-footer .credits .sep {
+  font-family: var(--serif);
+  margin: 0 0.4em;
+}
+
+footer.site-footer .credits a {
+  color: var(--contrast);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

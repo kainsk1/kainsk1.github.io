@@ -1,22 +1,38 @@
 ---
 layout: default
 ---
-<article class="post">
+<div class="post">
   <header class="post-header">
-    <p class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
-      {% if page.tags %} · {{ page.tags | join: ", " }}{% endif %}
-    </p>
     <h1 class="post-title">{{ page.title }}</h1>
+    {% include site-nav.html %}
+    <p class="subtitle post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {%- if page.tags and page.tags.size > 0 -%}
+        <span class="marginnote post-tags"><span class="visually-hidden">Tags: </span>{% for tag in page.tags %}<span class="post-tag">{{ tag }}</span>{% unless forloop.last %}<span class="post-tag-sep"> · </span>{% endunless %}{% endfor %}</span>
+      {%- endif %}
+    </p>
   </header>
+
   <div class="post-body">
     {{ content }}
   </div>
+
+  {%- comment -%}
+    Posts that load MathJax themselves (most do) are left alone; a post that
+    writes $$…$$ without the script gets the same config here.
+  {%- endcomment -%}
+  {%- if content contains "$" -%}{%- unless content contains "mathjax" %}
+  <script>MathJax = { tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']] } };</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+  {%- endunless -%}{%- endif %}
+
+  <hr class="slender post-end">
+
   <p class="post-back">
     {% if page.back_url %}
       <a href="{{ page.back_url | relative_url }}">← {{ page.back_label | default: "back" }}</a>
     {% else %}
-      <a href="{{ '/blog/' | relative_url }}">← back to blog</a>
+      <a href="{{ '/' | relative_url }}">← back home</a>
     {% endif %}
   </p>
-</article>
+</div>

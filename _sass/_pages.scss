@@ -1,0 +1,144 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Pages — CV, research questions.
+   Built on _tufte-base.scss; colours only via custom properties.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── CV ─────────────────────────────────────────────────────────────────── */
+
+p.cv-actions {
+  margin-top: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+p.cv-actions a,
+.cv-pdf-fallback a {
+  color: var(--contrast);
+  text-decoration: none;
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.08em;
+  font-size: 1.15em;
+  white-space: nowrap;
+}
+
+p.cv-actions a:hover,
+.cv-pdf-fallback a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.cv-actions-sep {
+  color: var(--faint);
+  margin: 0 0.7em;
+}
+
+// The PDF spans text + margin, like a Tufte full-width figure.
+figure.cv-pdf-viewer {
+  width: 90%;
+  max-width: 90%;
+  margin: 0 0 3rem;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+}
+
+.cv-pdf-embed {
+  display: block;
+  width: 100%;
+  height: 82vh;
+  min-height: 600px;
+  border: 0;
+}
+
+.cv-pdf-fallback {
+  padding: 2.5rem 5%;
+  text-align: center;
+}
+
+.cv-pdf-fallback p {
+  width: auto;
+  padding-right: 0;
+  margin-top: 0.8rem;
+}
+
+/* ── Research questions ─────────────────────────────────────────────────── */
+
+.rq-section {
+  margin: 0;
+  padding-bottom: 0.4rem;
+}
+
+h2.rq-theme {
+  margin-top: 2.6rem;
+}
+
+// The theme description reads like a chapter epigraph: italic, indented.
+p.rq-theme-desc {
+  font-style: italic;
+  width: 47.5%;
+  padding-left: 2.5%;
+  padding-right: 5%;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+ol.rq-list {
+  list-style: none;
+  counter-reset: rq-counter;
+  width: 50%;
+  padding-left: 5%;
+  padding-right: 0;
+  margin-top: 1.4rem;
+}
+
+li.rq-item {
+  counter-increment: rq-counter;
+  position: relative;
+  font-size: 1.4rem;
+  line-height: 2rem;
+  padding-right: 2rem;
+}
+
+li.rq-item:not(:first-child) { margin-top: 1.2rem; }
+
+// Red old-style numerals hanging in the list indent.
+li.rq-item::before {
+  content: counter(rq-counter) ".";
+  position: absolute;
+  left: -2.2rem;
+  width: 1.6rem;
+  text-align: right;
+  font-family: "et-book-roman-old-style", var(--serif);
+  color: var(--contrast);
+}
+
+// Lead-ins set as a Tufte "new thought": small caps rather than bold.
+.rq-q strong {
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
+  font-size: 1.12em;
+}
+
+.rq-q mjx-container { font-size: 100% !important; }
+
+hr.rq-divider {
+  width: 55%;
+  margin: 2.8rem 0 0.6rem;
+}
+
+/* ── Narrow screens ─────────────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  // Stack the two CV actions so the separator never ends a line.
+  .cv-actions-sep { display: none; }
+  .cv-actions-sep + a { display: table; margin-top: 0.4rem; }
+
+  figure.cv-pdf-viewer { width: 90%; max-width: 90%; }
+  .cv-pdf-embed { height: 70vh; min-height: 420px; }
+
+  p.rq-theme-desc { width: 82.5%; padding-left: 2.5%; padding-right: 5%; }
+  ol.rq-list { width: 82%; padding-left: 8%; }
+  li.rq-item { padding-right: 0; }
+  hr.rq-divider { width: 90%; }
+}

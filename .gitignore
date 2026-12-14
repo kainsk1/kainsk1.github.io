@@ -28,3 +28,7 @@ Gemfile.lock
 # Temp / scratch
 tmp/
 style-picker.html
+
+# Local agent files
+.claude/
+AGENTS.md

@@ -1,0 +1,56 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Tufte settings — colours and font stacks.
+   Values follow clayh53/tufte-jekyll's _settings.scss; exposed as CSS custom
+   properties so the dark theme can swap them at runtime.
+   ───────────────────────────────────────────────────────────────────────── */
+
+@mixin tufte-light {
+  --bg:        #fffff8;   // Tufte's buff "paper"
+  --fg:        #111111;   // off-black ink
+  --contrast:  #a00000;   // Tufte's red ink — nav, sidenote numbers, accents
+  --border:    #333333;   // booktabs rules
+  --muted:     #555555;   // secondary text (dates, venues, metadata)
+  --faint:     #8a8a80;   // tertiary text
+  --hairline:  rgba(17, 17, 17, 0.18);
+  --code-bg:   rgba(17, 17, 17, 0.035);
+  --selection: rgba(160, 0, 0, 0.14);
+  color-scheme: light;
+}
+
+@mixin tufte-dark {
+  --bg:        #151515;   // tufte-css dark mode
+  --fg:        #dddddd;
+  --contrast:  #e27468;
+  --border:    #bbbbbb;
+  --muted:     #a8a8a0;
+  --faint:     #7d7d76;
+  --hairline:  rgba(221, 221, 221, 0.2);
+  --code-bg:   rgba(221, 221, 221, 0.06);
+  --selection: rgba(226, 116, 104, 0.25);
+  color-scheme: dark;
+}
+
+:root {
+  @include tufte-light;
+
+  // ETBembo first (Tufte's book face), degrading to Palatino/Georgia.
+  --serif: "et-book", ETBembo, Palatino, "Palatino Linotype", "Palatino LT STD",
+           "Book Antiqua", Georgia, serif;
+  // Gill Sans as in Tufte's books; Lato (Google Fonts) where it isn't installed.
+  --sans:  "Gill Sans", "Gill Sans MT", "Gotham Narrow", "Lato", Calibri, sans-serif;
+  --mono:  Consolas, "Liberation Mono", Menlo, Courier, monospace;
+}
+
+// An explicit choice from the theme toggle wins; otherwise follow the OS.
+:root[data-theme="dark"] { @include tufte-dark; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include tufte-dark; }
+}
+
+// Paper is white whatever the screen theme: print always uses the light ink.
+@media print {
+  :root,
+  :root[data-theme="dark"],
+  :root:not([data-theme="light"]) { @include tufte-light; }
+}

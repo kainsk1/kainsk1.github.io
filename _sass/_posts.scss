@@ -1,0 +1,281 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   _posts.scss — research write-ups (_layouts/post.html). Everything is
+   scoped under .post / .post-body so it never leaks into other pages.
+
+   Geometry reminder (see _tufte-base.scss): with W = the article width, the
+   text column is 0.55W; sidenotes/margin notes occupy 0.605W … 0.88W.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── Header: title, italic date, tags in the margin ─────────────────────── */
+
+.post {
+  .post-header h1.post-title {
+    // Keep long titles in (roughly) the text column plus a little overhang,
+    // as in tufte-jekyll, rather than running into the margin.
+    max-width: 75%;
+    margin-bottom: 0;
+  }
+
+  // The site links line (_includes/site-nav.html) sits between the title
+  // and the date; the title has no bottom margin to tuck it under.
+  .post-header nav.site-nav { margin: 0.9rem 0 0; }
+
+  p.post-meta { margin-top: 1rem; }
+
+  // Tags as a quiet margin note beside the date (no ⊕ toggle: on phones
+  // they drop in as a plain line under the date instead of hiding). Serif
+  // small caps; each tag is kept whole so "design-for-manufacturing" never
+  // breaks at a hyphen.
+  .post-tags {
+    font-style: normal;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    font-variant: small-caps;
+    color: var(--muted);
+    margin-top: 0.3rem;
+    margin-bottom: 0;
+
+    .post-tag { white-space: nowrap; }
+    .post-tag-sep { color: var(--faint); }
+  }
+
+  // Heading anchors (kramdown ids) should not land under the viewport edge.
+  h2[id], h3[id], h4[id] { scroll-margin-top: 1.5rem; }
+
+  // Close the article: rule, then the back link in small caps red.
+  hr.post-end {
+    width: 55%;
+    margin-top: 3rem;
+    margin-bottom: 0;
+    clear: both;
+  }
+
+  p.post-back {
+    margin-top: 1.2rem;
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+    font-size: 1.3rem;
+    text-transform: lowercase;
+
+    a {
+      color: var(--contrast);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; text-underline-offset: 0.14em; }
+    .post-back-sep { color: var(--faint); margin: 0 0.3em; }
+  }
+}
+
+/* ── Body typography inside the 55% column ──────────────────────────────── */
+
+.post-body {
+  // Clear anything floated into the margin before the article ends.
+  &::after { content: ""; display: table; clear: both; }
+
+  > h2:first-child, > h3:first-child { margin-top: 1rem; }
+
+  h2 + p, h3 + p, h4 + p { margin-top: 0.9rem; }
+
+  // Long identifiers / URLs must wrap rather than widen the page.
+  p, li, td { overflow-wrap: break-word; }
+
+  // Code: the monospace face alone marks it, as in tufte-jekyll — no tint.
+  code { background: none; padding: 0; }
+
+  /* Lists — nested lists and list-borne blocks use the item's width. */
+  li > ul, li > ol, li > p,
+  li > div.kdmath {
+    width: auto;
+    max-width: 100%;
+    padding-right: 0;
+  }
+  li > ul, li > ol { padding-left: 1.6em; margin-top: 0.35rem; }
+  li > p { margin-top: 0.5rem; }
+  li > p:first-child { margin-top: 0; }
+  ul, ol { margin-top: 1rem; }
+
+  /* Blockquotes — the "At a glance" / "TL;DR" summaries. Tufte indents quotes
+     rather than boxing or ruling them; the base indentation (45% + 2.5% each
+     side, 80% + 5% on phones) is all they need. */
+  blockquote {
+    margin: 1.8rem 0;
+
+    p:first-child { margin-top: 0; }
+  }
+
+  /* hr — the thin section rule; spacing tuned so it reads as a pause. */
+  > hr {
+    width: 55%;
+    margin: 3rem 0 0.5rem 0;
+    clear: both;
+  }
+
+  /* Images in their own paragraph span the text column. */
+  p > img:only-child,
+  p > a:only-child > img {
+    display: block;
+    width: 100%;
+    margin: 0.6rem 0;
+  }
+  img { border-radius: 0; }
+
+  /* Display maths: size to the prose (div.kdmath would otherwise inherit the
+     root 1rem), keep inside the column, scroll sideways if too wide. */
+  // Width: centred on the text column when the formula fits; a formula wider
+  // than the column may run on into the margin (as Tufte lets wide material
+  // do), and only beyond 90% does it scroll. Posts have no sidenotes beside
+  // display maths, so nothing in the margin can collide with it.
+  div.kdmath {
+    font-size: 1.4rem;
+    line-height: 2rem;
+    margin: 1.6rem 0;
+    padding: 0.1rem 0;
+    width: fit-content;
+    min-width: 55%;
+    max-width: 90%;
+  }
+  div.kdmath mjx-container[display="true"] { margin: 0.4em 0; }
+
+  // MathJax sizes glyphs to the surrounding x-height; ET Book's is small, so
+  // nudge maths up a touch to sit level with the text.
+  mjx-container[jax="CHTML"] > mjx-math { font-size: 106%; }
+
+  // Inline maths must never force the page wider than the column.
+  mjx-container:not([display="true"]) { max-width: 100%; }
+
+  /* Tables: booktabs from the base; wide tables scroll inside the page. */
+  table {
+    margin-top: 1.8rem;
+    margin-bottom: 0.4rem;
+    max-width: 90%;
+    -webkit-overflow-scrolling: touch;
+  }
+  th {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: var(--fg);
+    vertical-align: bottom;
+    white-space: nowrap;
+  }
+  td { vertical-align: top; }
+  tbody tr:last-child td { padding-bottom: 0.55ex; }
+  // Right-aligned Markdown columns: old-style figures would stagger; use
+  // lining tabular figures so numbers line up.
+  td[style*="right"], th[style*="right"] { font-variant-numeric: lining-nums tabular-nums; }
+  td code, th code { background: none; padding: 0; font-size: 0.85em; }
+  td mjx-container, th mjx-container { font-size: 100%; }
+
+  /* Code blocks (rouge). */
+  div.highlighter-rouge { margin-top: 1.4rem; }
+  div.highlighter-rouge pre.highlight { margin-top: 0; }
+  // No panel (upstream sets .highlight to the page colour); a long line
+  // wraps rather than being clipped at the column edge.
+  pre,
+  div.highlighter-rouge pre.highlight {
+    background: none;
+    padding: 0.2rem 0 0.2rem 2.5%;
+    font-size: 1.1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  /* Figures (<figure> blocks written with inline styles in the Markdown).
+     A three-column grid reproduces the Tufte geometry: image in the text
+     column, caption in the sidenote column, row height set by the taller —
+     so a long caption can never run into the next block. */
+  figure {
+    display: grid;
+    grid-template-columns: 55% 5.5% 27.5%;
+    align-items: start;
+    max-width: none;
+    width: 100%;
+    margin: 2.4rem 0 1rem 0 !important;
+    text-align: left !important;
+    clear: both;
+
+    > a, > img, > picture { grid-column: 1; display: block; }
+    img {
+      display: block;
+      width: 100% !important;
+      max-width: 100% !important;
+      height: auto !important;
+      border-radius: 0 !important;
+    }
+
+    figcaption {
+      grid-column: 3;
+      grid-row: 1;
+      float: none;
+      max-width: none;
+      margin: 0 !important;
+      font-size: 1rem !important;
+      line-height: 1.6;
+      color: var(--fg) !important;
+      text-align: left;
+
+      strong { font-weight: normal; font-style: italic; }
+      code { font-size: 0.9em; background: none; padding: 0; }
+    }
+  }
+}
+
+/* ── Phones and small tablets ───────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .post {
+    .post-header h1.post-title { max-width: 90%; }
+
+    // Tags leave the (collapsed) margin and sit under the date.
+    .post-tags {
+      display: block;
+      float: none;
+      margin: 0.5rem 0 0 0;
+      width: auto;
+      font-size: 1.3rem;
+    }
+
+    hr.post-end { width: 90%; }
+  }
+
+  .post-body {
+    > hr { width: 90%; }
+
+    // Narrow screens: give cells a readable minimum and let the table
+    // scroll sideways inside itself rather than squeezing prose columns
+    // down to a word per line.
+    table { max-width: 90%; }
+    td { min-width: 9em; }
+    pre { width: 87.5%; }
+    div.kdmath { width: auto; min-width: 0; max-width: 90%; }
+
+    figure {
+      display: block;
+      width: 90%;
+
+      figcaption {
+        margin-top: 0.8rem !important;
+        font-size: 1.1rem !important;
+
+        code { font-size: 1em; }   // keeps inline code at ~12px on phones
+      }
+    }
+  }
+}
+
+/* ── Dark theme: dim raster figures so white-ground charts do not glare.
+   SVGs (which can theme themselves) are left alone. ─────────────────────── */
+
+@mixin posts-dark {
+  .post-body img:not([src$=".svg"]) { filter: brightness(0.88) contrast(1.05); }
+}
+:root[data-theme="dark"] { @include posts-dark; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include posts-dark; }
+}
+
+@media print {
+  .post-body figure { display: block; }
+}

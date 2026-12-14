@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 460" role="img" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>DFM x-ray: before and after optimization</title>
+  <desc>A schematic cross-section of a pocketed part. The left panel, a regular design, has sharp internal corners and zero-draft vertical walls with low DFM scores. The right panel, the DFM-optimized design, adds corner fillets and wall draft, raising the CNC and molding scores. A cyan x-ray line sweeps across both panels.</desc>
+
+  <style>
+    :root{
+      --fg:#1f2430; --fg2:#5b6472; --panel:#f4f6f9; --pbord:#cbd2dc;
+      --mat:#d7dce3; --matEdge:#9aa3b0;
+      --hot:#d5322f; --hotSoft:#f2c9c8;
+      --good:#1f9d57; --goodSoft:#bfe8cf;
+      --scan:#2f8fe0; --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --fg:#e6e9ef; --fg2:#9aa3b2; --panel:#20252f; --pbord:#39414f;
+        --mat:#333a47; --matEdge:#5a6474;
+        --hot:#ff6b6b; --hotSoft:#5a2f30;
+        --good:#4ecb86; --goodSoft:#264a37;
+        --scan:#5bb0f2;
+      }
+    }
+    .title{fill:var(--fg); font-size:16px; font-weight:500;}
+    .plabel{fill:var(--fg); font-size:14px; font-weight:500;}
+    .anno{fill:var(--fg2); font-size:11.5px;}
+    .badge{font-size:13px; font-weight:500;}
+    .mono{font-family:var(--mono); fill:var(--fg2); font-size:12px;}
+    .mat{fill:var(--mat); stroke:var(--matEdge); stroke-width:2; stroke-linejoin:round;}
+    .panel{fill:var(--panel); stroke:var(--pbord); stroke-width:1.5;}
+    .hot{fill:var(--hot);}
+    .good-s{fill:none; stroke:var(--good); stroke-width:4; stroke-linecap:round;}
+    .scanBand{fill:var(--scan); opacity:0.10;}
+    .scanLine{stroke:var(--scan); stroke-width:2; opacity:0.55;}
+  </style>
+
+  <text class="title" x="40" y="30">DFM x-ray — before and after optimization</text>
+
+  <!-- ===================== PANEL A: regular design ===================== -->
+  <rect class="panel" x="40" y="46" width="280" height="344" rx="10"/>
+  <text class="plabel" x="58" y="72">Regular design</text>
+  <text class="badge" x="302" y="70" text-anchor="end" fill="var(--hot)">CNC 0.79</text>
+  <text class="badge" x="302" y="90" text-anchor="end" fill="var(--hot)">molding 0.62</text>
+
+  <!-- part cross-section: block with a rectangular pocket, sharp corners, vertical walls -->
+  <path class="mat" d="M70,360 L70,150 L140,150 L140,258 L220,258 L220,150 L290,150 L290,360 Z"/>
+
+  <!-- sharp internal corners (pulsing) -->
+  <circle class="hot" cx="140" cy="258" r="12" opacity="0.55">
+    <animate attributeName="r" values="10;15;10" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0.85;0.4" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle class="hot" cx="220" cy="258" r="12" opacity="0.55">
+    <animate attributeName="r" values="10;15;10" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0.85;0.4" dur="2s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <text class="anno" x="180" y="384" text-anchor="middle">sharp corners · zero-draft walls</text>
+
+  <!-- ===================== PANEL B: DFM-optimized ===================== -->
+  <rect class="panel" x="360" y="46" width="280" height="344" rx="10"/>
+  <text class="plabel" x="378" y="72">DFM-optimized</text>
+  <text class="badge" x="622" y="70" text-anchor="end" fill="var(--good)">CNC 1.00 ▲</text>
+  <text class="badge" x="622" y="90" text-anchor="end" fill="var(--good)">molding 0.95 ▲</text>
+
+  <!-- part cross-section: filleted floor corners + drafted (tapered) pocket walls -->
+  <path class="mat" d="M390,360 L390,150 L455,150 L468,250 Q468,258 476,258 L524,258 Q532,258 532,250 L545,150 L610,150 L610,360 Z"/>
+
+  <!-- fillet highlight arcs (draw-in + lock, synced to loop) -->
+  <g>
+    <path class="good-s" d="M468,246 Q468,258 480,258" stroke-dasharray="26" stroke-dashoffset="26">
+      <animate attributeName="stroke-dashoffset" values="26;0;0;26" keyTimes="0;0.35;0.85;1" dur="4.5s" repeatCount="indefinite"/>
+    </path>
+    <path class="good-s" d="M532,246 Q532,258 520,258" stroke-dasharray="26" stroke-dashoffset="26">
+      <animate attributeName="stroke-dashoffset" values="26;0;0;26" keyTimes="0;0.35;0.85;1" dur="4.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <text class="anno" x="500" y="384" text-anchor="middle">filleted corners · 3° draft added</text>
+
+  <!-- ===================== center transition ===================== -->
+  <path d="M326,240 L352,240 M346,234 L354,240 L346,246" fill="none" stroke="var(--fg2)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="anno" x="340" y="222" text-anchor="middle" fill="var(--fg)">GRPO</text>
+
+  <!-- ===================== x-ray sweep across both panels ===================== -->
+  <g>
+    <rect class="scanBand" x="0" y="46" width="16" height="344"/>
+    <line class="scanLine" x1="8" y1="42" x2="8" y2="394"/>
+    <animateTransform attributeName="transform" type="translate" from="40 0" to="624 0" dur="4.5s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- ===================== reward formula caption ===================== -->
+  <text class="mono" x="340" y="424" text-anchor="middle">reward = valid × [ w·e^(−CD/σ) + w·DFM@p ]</text>
+  <text class="anno" x="340" y="444" text-anchor="middle">DFM credited only within a fixed Chamfer band → gains at iso-fidelity, no cube-collapse</text>
+</svg>

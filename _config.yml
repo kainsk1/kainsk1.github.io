@@ -36,8 +36,9 @@ nav:
   - { name: Education,  name_fr: Formation,    url: "/#education",  type: anchor }
   - { name: Experience, name_fr: "Expérience", url: "/#experience", type: anchor }
   - { name: CV, name_fr: CV, url: /cv/, type: page }
-  - { name: Questions, name_fr: Questions, url: /questions/, type: page }
-  - { name: Notes, name_fr: Notes, url: /notes/, type: page }
+  # Questions page hidden for now. To bring it back, uncomment the next line
+  # and remove "published: false" from _pages/research-questions.md.
+  # - { name: Questions, name_fr: Questions, url: /questions/, type: page }
 
 # ----------------------------------------------------------------------------
 # Build settings
@@ -53,24 +54,13 @@ plugins:
   - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
-  - jekyll-paginate
-
-paginate: 5
-paginate_path: "/blog/page:num/"
 
 include:
   - _pages
 
-collections:
-  notes:
-    output: true
-    permalink: /notes/:path/
-
 defaults:
   - scope: { path: "", type: "posts" }
     values: { layout: post }
-  - scope: { path: "", type: "notes" }
-    values: { layout: note }
   - scope: { path: "_pages" }
     values: { layout: page, permalink: /:basename/ }
 

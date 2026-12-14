@@ -5,234 +5,201 @@ title: Kains Kavuluri
 
 <!-- ═══════════════════════════════════════════
      ABOUT
+     Name, affiliation (Tufte subtitle), then one line of contact and site
+     links with the language/theme buttons; portrait in the margin.
 ════════════════════════════════════════════ -->
-<section id="about" class="page-section">
-  <div class="hero animate-in">
-    <div class="hero-photo-wrap">
-      <img class="hero-photo"
-           src="{{ '/assets/img/profile.JPG' | relative_url }}"
+<section id="about" class="page-section home-about">
+  <div class="home-intro">
+    <figure class="home-portrait">
+      <img src="{{ '/assets/img/profile.JPG' | relative_url }}"
            alt="Portrait of Kains Kavuluri">
-    </div>
-    <div>
-      <h1>Kains Kavuluri</h1>
-      <p class="affil" data-i18n="home.affil">MSc student · Université de Montréal &amp; Mila · Montréal, QC</p>
-      <p class="links">
-        <a href="mailto:{{ site.author.email }}">✉ email</a>
-        <a href="{{ site.author.github }}">⌥ github</a>
-        <a href="{{ site.author.linkedin }}">linkedin</a>
-        <a href="{{ site.author.cv_pdf | relative_url }}">↗ cv</a>
-      </p>
-    </div>
+    </figure>
+    <h1 class="home-name">Kains Kavuluri</h1>
+    <p class="subtitle home-affil" data-i18n="home.affil">MSc student · Université de Montréal &amp; Mila · Montréal, QC</p>
+    {% include site-nav.html contact=true %}
   </div>
 
-
-  <div class="animate-in delay-2">
-    <p data-i18n="home.bio1">I'm a Master's student in Computer Science (AI) at <a href="https://diro.umontreal.ca/">Université de Montréal</a> and <a href="https://mila.quebec/">Mila - Quebec Artificial Intelligence Institute</a>, holding a GPA of 4.3/4.3.</p>
-    <p data-i18n="home.bio2">My current work spans two areas. In <strong>RL for drug discovery</strong>, I am building a discrete masked diffusion model that combines RL-based property optimization and natural language conditioning. In <strong>loss of plasticity</strong>, I am studying why deep RL agents degrade in learning capacity over time and whether evolutionary-inspired mechanisms can restore it. More broadly, I am drawn to questions about causal structure in RL, particularly whether latent variable models that recover causal environment dynamics could improve agent generalization, and how RL can steer generative models toward open problems in scientific discovery.</p>
-    <p data-i18n="home.bio3">Before Mila I spent 4+ years at <a href="https://www.db.com">Deutsche Bank</a>'s Chief Innovation Office, working on financial AI for regulatory requirements, LLM agents, fine-tuning LLMs for internal deployment, and safety evaluation of LLM systems. I hold a Bachelor's in Information Technology from <a href="https://www.nitk.ac.in/">NIT Karnataka</a>.</p>
-  </div>
-  </section>
-
-  <div class="section-divider"></div>
-  <section id="news" class="page-section" data-nav-id="about">
-  <h2 class="section-heading animate-in delay-3" data-i18n="home.news">News</h2>
-  <div class="timeline animate-in delay-3">
-    <div class="timeline-item">
-      <span class="timeline-date">May 2026</span>
-      <span class="timeline-text" data-i18n="news.0">Joining CRIM as Research Intern in May 2026, researching RL and RLVR methods to improve LLMs as co-pilots for complex software.</span>
-    </div>
-    <div class="timeline-item">
-      <span class="timeline-date">Sept 2025</span>
-      <span class="timeline-text" data-i18n="news.1">Started MSc at UdeM &amp; Mila (GPA 4.3/4.3).</span>
-    </div>
-    <div class="timeline-item">
-      <span class="timeline-date">Jul 2021</span>
-      <span class="timeline-text" data-i18n="news.2">Joined Deutsche Bank CIO; worked on financial AI for regulatory requirements, LLM agents, fine-tuning, and safety evaluation of LLM systems.</span>
-    </div>
-    <div class="timeline-item">
-      <span class="timeline-date">May 2021</span>
-      <span class="timeline-text" data-i18n="news.3">Graduated B.Tech from NIT Karnataka.</span>
-    </div>
+  <!-- Bio: one paragraph of sentences kept in the author's own words, selected
+       and trimmed from the motivation letter (Dec 2026). The same string lives
+       in assets/js/i18n.js, which is what the page shows. -->
+  <div class="home-bio">
+    <p data-i18n="home.bio">I'm a Master's student in Computer Science (AI) at <a href="https://diro.umontreal.ca/">Université de Montréal</a> and <a href="https://mila.quebec/">Mila - Quebec Artificial Intelligence Institute</a>. My research goal is to understand <strong>how AI systems learn from each other</strong>. With AI-generated content diffusing into every corner of the internet and beyond, and with agents interacting with each other both directly and indirectly, understanding these dynamics is necessary to push capabilities to greater heights safely. Before coming to Mila, I spent 4 years at <a href="https://www.db.com">Deutsche Bank</a> as a Machine Learning Engineer and Data Scientist. My main contribution, <a href="https://cloud.google.com/blog/topics/financial-services/deutsche-bank-delivers-ai-powered-financial-research-with-db-lumina">DBLumina</a>, was showcased in the Google Cloud Next 2025 keynote presentation. I hold a Bachelor's in Information Technology from <a href="https://www.nitk.ac.in/">NIT Karnataka</a>.</p>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<!-- ═══════════════════════════════════════════
+     NEWS — each item opens with its date set as a Tufte "new thought".
+════════════════════════════════════════════ -->
+<section id="news" class="page-section" data-nav-id="about">
+  <h2 class="section-heading" data-i18n="home.news">News</h2>
+  <div class="news">
+    <p class="news-item"><span class="news-date">Sept 2026</span> <span class="news-text" data-i18n="news.0">Our submission on improving the manufacturability of LLM-generated CAD code using RLVR techniques is <a href="https://openreview.net/forum?id=kA7YZJziRc">under review at ICLR 2027</a>.</span></p>
+    <p class="news-item"><span class="news-date">May 2026</span> <span class="news-text" data-i18n="news.1">Joined CRIM as a research intern under the supervision of Marc Queudot, working on generating manufacturable CAD models from LLMs.</span></p>
+    <p class="news-item"><span class="news-date">Sept 2025</span> <span class="news-text" data-i18n="news.2">Started MSc at UdeM &amp; Mila (GPA 4.2/4.3).</span></p>
+    <p class="news-item"><span class="news-date">Apr 2025</span> <span class="news-text" data-i18n="news.3">My main contribution at Deutsche Bank, <a href="https://cloud.google.com/blog/topics/financial-services/deutsche-bank-delivers-ai-powered-financial-research-with-db-lumina">DBLumina</a>, was showcased in the Google Cloud Next 2025 keynote presentation.</span></p>
+    <p class="news-item"><span class="news-date">Dec 2021</span> <span class="news-text" data-i18n="news.4">Graduated B.Tech from NIT Karnataka.</span></p>
+    <p class="news-item"><span class="news-date">Jul 2021</span> <span class="news-text" data-i18n="news.5">Joined Deutsche Bank's Chief Innovation Office as an Analyst, where I built AI systems for finance.</span></p>
+  </div>
+</section>
 
 <!-- ═══════════════════════════════════════════
-     RESEARCH
+     RESEARCH — year and status sit in the margin.
 ════════════════════════════════════════════ -->
 <section id="research" class="page-section">
-  <h2 class="section-heading animate-in" data-i18n="home.research">Research</h2>
-  <p class="page-lede animate-in delay-1" data-i18n="research.lede">Research projects at Mila and selected past work.</p>
+  <h2 class="section-heading" data-i18n="home.research">Research</h2>
+  <p class="section-lede" data-i18n="research.lede">Research projects at Mila and selected past work.</p>
 
-  <ul class="pubs">
+  <div class="pubs">
     {% for pub in site.data.publications %}
-      <li class="pub animate-in delay-{{ forloop.index }}">
-        <div class="pub-year">{{ pub.year }}</div>
-        <div>
-          {% if pub.badge %}<span class="pub-badge badge-{{ pub.badge }}">{{ pub.badge | upcase }}</span>{% endif %}
-          <p class="pub-title">{{ pub.title }}</p>
-          <p class="pub-authors">{{ pub.authors }}</p>
-          <p class="pub-venue">{{ pub.venue }}</p>
-          {% if pub.note %}<p class="pub-note">{{ pub.note }}</p>{% endif %}
-          <p class="pub-links">
-            {% if pub.pdf %}<a href="{{ pub.pdf }}">pdf</a>{% endif %}
-            {% if pub.arxiv %}<a href="{{ pub.arxiv }}">arXiv</a>{% endif %}
-            {% if pub.code %}<a href="{{ pub.code }}">code</a>{% endif %}
-            {% if pub.page %}<a href="{{ pub.page | relative_url }}">read more</a>{% endif %}
-          </p>
-        </div>
-      </li>
+      <div class="pub">
+        <p class="pub-title">
+          <span class="margin-meta pub-meta"><span class="pub-year">{{ pub.year }}</span>{% if pub.badge %} <span class="pub-badge badge-{{ pub.badge }}">{{ pub.badge | upcase }}</span>{% endif %}</span>
+          {% if pub.page %}<a href="{{ pub.page | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+        </p>
+        <p class="pub-byline"><span class="pub-authors">{{ pub.authors }}</span>, <span class="pub-venue">{{ pub.venue }}</span></p>
+        {% if pub.note %}<p class="pub-note">{{ pub.note }}</p>{% endif %}
+        {% if pub.pdf or pub.arxiv or pub.openreview or pub.code or pub.page %}
+        <p class="pub-links">
+          {% if pub.pdf %}<a href="{{ pub.pdf }}">pdf</a>{% endif %}
+          {% if pub.arxiv %}<a href="{{ pub.arxiv }}">arXiv</a>{% endif %}
+          {% if pub.openreview %}<a href="{{ pub.openreview }}">OpenReview</a>{% endif %}
+          {% if pub.code %}<a href="{{ pub.code }}">code</a>{% endif %}
+          {% if pub.page %}<a href="{{ pub.page | relative_url }}">read more</a>{% endif %}
+        </p>
+        {% endif %}
+      </div>
     {% endfor %}
-  </ul>
+  </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══════════════════════════════════════════
-     PROJECTS
+     PROJECTS — tags sit in the margin.
 ════════════════════════════════════════════ -->
 <section id="projects" class="page-section">
-  <h2 class="section-heading animate-in" data-i18n="nav.projects">Projects</h2>
-  <p class="page-lede animate-in delay-1" data-i18n="projects.lede">Selected engineering and applied ML projects.</p>
+  <h2 class="section-heading" data-i18n="nav.projects">Projects</h2>
+  <p class="section-lede" data-i18n="projects.lede">Selected engineering and applied ML projects.</p>
 
-  <div class="project-grid">
-    <div class="project animate-in delay-1">
-      <span class="project-icon">🏒</span>
-      <h4><a href="https://github.com/kainspraveen">Expected Goal Prediction · NHL</a></h4>
-      <p>Goal probability prediction for NHL gameplay. Peak AUC 0.88. Engineered 18+ spatial/temporal features; Bayesian and Grid Search hyperparameter tuning.</p>
-      <div class="tags">python · xgboost · pytorch · bayesian-opt</div>
+  <div class="projects">
+    <div class="project">
+      <h3 class="project-title"><span class="margin-meta tags">python ·<wbr> xgboost ·<wbr> pytorch ·<wbr> bayesian-opt</span><a href="https://github.com/kainspraveen">Expected Goal Prediction on NHL Raw Data</a></h3>
+      <p class="project-desc">Developed a robust goal probability prediction system for NHL gameplay data, achieving a peak AUC of 0.88 by benchmarking varied architectures. Engineered 18+ spatial and temporal features (e.g., shot angle vectors, rebound dynamics, power-play context). Conducted a rigorous comparative study between tree-based ensembles and neural networks; utilized Bayesian and Grid Search for hyperparameter tuning.</p>
     </div>
-    <div class="project animate-in delay-2">
-      <span class="project-icon">🤖</span>
-      <h4><a href="https://github.com/kainspraveen">AI Agents for Computer Use</a></h4>
-      <p>LLM agent that browses the web via natural language instructions, using DSPy for few-shot prompting over cleaned HTML context.</p>
-      <div class="tags">python · dspy · llm-agents · html-parsing</div>
+    <div class="project">
+      <h3 class="project-title"><span class="margin-meta tags">python ·<wbr> dspy ·<wbr> llm-agents ·<wbr> html-parsing</span><a href="https://github.com/kainspraveen/web-agents">AI Agents for Computer Use</a></h3>
+      <p class="project-desc">Built an LLM agent enabling it to browse the web like a human, following natural language instructions. Processed cleaned HTML code of source pages into the LLM context, utilizing DSPy for few-shot prompting.</p>
     </div>
-    <div class="project animate-in delay-3">
-      <span class="project-icon">🔬</span>
-      <h4><a href="https://github.com/kainspraveen">Deep UNet · Melanoma Segmentation</a></h4>
-      <p>Image segmentation model for dermoscopy images used in downstream disease classification tasks.</p>
-      <div class="tags">pytorch · unet · medical-imaging</div>
+    <div class="project">
+      <h3 class="project-title"><span class="margin-meta tags">pytorch ·<wbr> unet ·<wbr> medical-imaging</span><a href="https://github.com/kainspraveen/minor_project">Deep UNet for Melanoma Segmentation</a></h3>
+      <p class="project-desc">Image segmentation model for dermoscopy images used in downstream disease classification tasks.</p>
     </div>
-    <div class="project animate-in delay-4">
-      <span class="project-icon">💡</span>
-      <h4><a href="https://github.com/kainspraveen">Light-to-Camera Indoor Positioning</a></h4>
-      <p>Novel indoor positioning system for mobile devices using light-based communication.</p>
-      <div class="tags">computer-vision</div>
+    <div class="project">
+      <h3 class="project-title"><span class="margin-meta tags">computer-vision ·<wbr> raspberry-pi</span><a href="https://ieeexplore.ieee.org/abstract/document/9478134">Light-to-Camera Indoor Positioning</a></h3>
+      <p class="project-desc">Developed a novel indoor positioning system for mobile devices using light-based communication, prototyped with a Raspberry Pi.</p>
     </div>
-    <div class="project animate-in delay-5">
-      <span class="project-icon">🧠</span>
-      <h4><a href="https://github.com/kainspraveen">AI for Dementia</a></h4>
-      <p>iOS app helping dementia patients manage routines via voice-to-text and text-to-voice models.</p>
-      <div class="tags">swift · ios · speech · tts</div>
+    <div class="project">
+      <h3 class="project-title"><span class="margin-meta tags">swift ·<wbr> ios ·<wbr> speech ·<wbr> tts</span><a href="https://github.com/kainspraveen/AI-For-Dementia">AI for Dementia</a></h3>
+      <p class="project-desc">Built an iOS app assisting patients with dementia using voice-to-text and text-to-voice models to remind people and items through tailored, evolved routines.</p>
     </div>
   </div>
-  <p class="subtle animate-in" data-i18n="projects.more">More on <a href="https://github.com/kainspraveen">GitHub</a>.</p>
+  <p class="section-more" data-i18n="projects.more">More on <a href="https://github.com/kainspraveen">GitHub</a>.</p>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══════════════════════════════════════════
-     SKILLS
+     SKILLS — a booktabs table; italics mark the tools used most.
 ════════════════════════════════════════════ -->
 <section id="skills" class="page-section">
-  <h2 class="section-heading animate-in">Skills</h2>
+  <h2 class="section-heading" data-i18n="nav.skills">Skills</h2>
 
-  <div class="skills-grid animate-in delay-1">
-    <div class="skill-group">
-      <span class="skill-group-label">Languages</span>
-      <div class="skill-tags">
-        <span class="skill-tag featured">Python</span>
-        <span class="skill-tag">TypeScript</span>
-        <span class="skill-tag">Swift</span>
-        <span class="skill-tag">Go</span>
-        <span class="skill-tag">SQL</span>
-        <span class="skill-tag">Bash</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-group-label">ML / AI</span>
-      <div class="skill-tags">
-        <span class="skill-tag featured">PyTorch</span>
-        <span class="skill-tag featured">LangChain</span>
-        <span class="skill-tag">LangGraph</span>
-        <span class="skill-tag">DSPy</span>
-        <span class="skill-tag">MLflow</span>
-        <span class="skill-tag">JAX</span>
-        <span class="skill-tag">scikit-learn</span>
-        <span class="skill-tag">HuggingFace</span>
-      </div>
-    </div>
-    <div class="skill-group">
-      <span class="skill-group-label">Infra</span>
-      <div class="skill-tags">
-        <span class="skill-tag">GCP · Vertex AI</span>
-        <span class="skill-tag">Docker</span>
-        <span class="skill-tag">GitHub Actions</span>
-        <span class="skill-tag">Linux</span>
-        <span class="skill-tag">Kubernetes</span>
-      </div>
-    </div>
-  </div>
+  <table class="booktabs skills-table">
+    <tbody>
+      <tr>
+        <th scope="row">Languages</th>
+        <td><em class="featured">Python</em>, C++, Java, Bash Scripting</td>
+      </tr>
+      <tr>
+        <th scope="row">Tech Stack</th>
+        <td>Google Cloud Platform (GCP), Vertex AI, Docker, Kubernetes (GKE), Kubeflow, TensorFlow, <em class="featured">PyTorch</em>, Scikit-learn, <em class="featured">LangChain</em>, FastAPI, Pandas, Git</td>
+      </tr>
+      <tr>
+        <th scope="row">Soft Skills</th>
+        <td>Project Leadership, Mentoring, Public Speaking, Team Collaboration</td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══════════════════════════════════════════
-     EDUCATION
+     EDUCATION — dates sit in the margin.
 ════════════════════════════════════════════ -->
 <section id="education" class="page-section">
-  <h2 class="section-heading animate-in" data-i18n="cv.education">Education</h2>
+  <h2 class="section-heading" data-i18n="cv.education">Education</h2>
 
-  <div class="cv-row animate-in delay-1">
-    <div class="cv-when">2025 – present</div>
-    <div class="cv-what">
-      <h4 data-i18n="cv.udem.degree">M.Sc. Computer Science, Artificial Intelligence</h4>
-      <p>Université de Montréal · Mila, Quebec AI Institute</p>
-      <p data-i18n="cv.udem.detail">GPA 4.3 / 4.3 · Fundamentals of ML, Data Science, Representation Learning</p>
-    </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">Sept 2025 – present</span>
+    <h3 class="cv-title" data-i18n="cv.udem.degree">M.Sc. Computer Science, Artificial Intelligence</h3>
+    <p class="cv-org">Université de Montréal · Mila, Quebec AI Institute</p>
+    <p class="cv-detail" data-i18n="cv.udem.detail">GPA 4.2 / 4.3 · Coursework: Fundamentals of Machine Learning, Data Science, Representation Learning, Probabilistic Graphical Models</p>
   </div>
-  <div class="cv-row animate-in delay-2">
-    <div class="cv-when">2017 – May 2021</div>
-    <div class="cv-what">
-      <h4 data-i18n="cv.nitk.degree">B.Tech. Information Technology</h4>
-      <p>National Institute of Technology Karnataka (NITK), India</p>
-      <p data-i18n="cv.nitk.detail">CV, Neural Networks, Deep Learning, Algorithms, Distributed Systems, HPC, Graph Theory</p>
-    </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">Jul 2017 – Dec 2021</span>
+    <h3 class="cv-title" data-i18n="cv.nitk.degree">B.Tech. Information Technology</h3>
+    <p class="cv-org">National Institute of Technology Karnataka (NITK), India</p>
+    <p class="cv-detail" data-i18n="cv.nitk.detail">Coursework: Computer Vision, Neural Networks, Deep Learning, Algorithms, Distributed Systems, Data Structures, High Performance Computing, Graph Theory</p>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══════════════════════════════════════════
-     EXPERIENCE
+     EXPERIENCE — dates sit in the margin.
 ════════════════════════════════════════════ -->
 <section id="experience" class="page-section">
-  <h2 class="section-heading animate-in" data-i18n="cv.experience">Experience</h2>
+  <h2 class="section-heading" data-i18n="cv.experience">Experience</h2>
 
-  <div class="cv-row animate-in delay-1">
-    <div class="cv-when">May 2026 –</div>
-    <div class="cv-what">
-      <h4 data-i18n="cv.crim.title">Research Intern, LLM Agents and Software Co-pilot</h4>
-      <p>CRIM (Centre de Recherche Informatique de Montréal) · Montréal, QC</p>
-      <p data-i18n="cv.crim.detail">Research on enabling LLMs to navigate and operate complex software as genuine co-pilots for end users, applying RL, supervised fine-tuning, and RLVR to train agents for real-world application use.</p>
-    </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">May 2026 –</span>
+    <h3 class="cv-title" data-i18n="cv.crim.title">Research Intern</h3>
+    <p class="cv-org">CRIM (Centre de Recherche Informatique de Montréal) · Montréal, QC</p>
+    <p class="cv-detail" data-i18n="cv.crim.detail">Worked on generating manufacturable CAD models from LLMs, under the supervision of Marc Queudot.</p>
   </div>
-  <div class="cv-row animate-in delay-3">
-    <div class="cv-when">Jul 2021 – 2025</div>
-    <div class="cv-what">
-      <h4 data-i18n="cv.db.title">Associate / Senior Analyst / Analyst, Chief Innovation Office</h4>
-      <p>Deutsche Bank Group · Pune, India</p>
-      <p data-i18n="cv.db.detail">Financial AI for regulatory requirements, LLM agents for internal use cases, fine-tuning LLMs for internal deployment, and safety evaluation of LLM systems.</p>
-    </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">Mar 2024 – Sep 2025</span>
+    <h3 class="cv-title" data-i18n="cv.db.assoc.title">Associate, Chief Innovation Office</h3>
+    <p class="cv-org">Deutsche Bank Group · Pune, India</p>
+    <ul class="cv-points" data-i18n="cv.db.assoc.points">
+      <li>Architected and scaled LLM Agents for enterprise financial analysis, including a high-precision document QA system equipped with inline source-text highlighting to ensure zero-hallucination trust.</li>
+      <li>Spearheaded the development of <a href="https://youtu.be/SLyuYxBvHhE">DBLumina</a>, a strategic AI research platform built on Gemini and Vertex AI. Engineered hybrid semantic/keyword retrievers and automated evaluation frameworks for conversational QA.</li>
+      <li>Integrated Reciprocal Rank Fusion (RRF) scoring and Maximal Marginal Relevance (MMR) re-ranking, accelerating analyst data discovery and search efficiency by 50%.</li>
+      <li>Deployed HNSW indexing to dramatically accelerate retrieval latency across large-scale vector databases.</li>
+      <li>Designed an end-to-end, multi-format (PDF, DOCX, PPTX) document parser for robust Gemini-powered RAG pipelines, fusing internal and FactSet data for real-time market insights.</li>
+    </ul>
   </div>
-  <div class="cv-row animate-in delay-4">
-    <div class="cv-when">Apr–Jun 2020</div>
-    <div class="cv-what">
-      <h4 data-i18n="cv.pulse.title">Software Engineer Intern</h4>
-      <p>Pulse Secure LLC · Bengaluru, India</p>
-      <p data-i18n="cv.pulse.detail">Deep LSTM for insider-threat detection; Node.js log visualisation platform.</p>
-    </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">Jul 2022 – Mar 2024</span>
+    <h3 class="cv-title" data-i18n="cv.db.senior.title">Senior Analyst, Chief Innovation Office</h3>
+    <p class="cv-org">Deutsche Bank Group · Pune, India</p>
+    <ul class="cv-points" data-i18n="cv.db.senior.points">
+      <li>Fine-tuned and instruction-tuned open-weight LLMs via LoRA for specialized banking applications, heavily optimizing for low-latency, secure cloud deployment.</li>
+      <li>Built production-grade RAG pipelines for Transitional Risk and ESG analysis, establishing a bank-wide RAG evaluation framework utilizing LangChain, LangGraph, and MLflow.</li>
+      <li>Hardened open-source MLOps frameworks (MLflow, Ludwig) to comply with rigorous internal security and data governance requirements.</li>
+      <li>Engineered a predictive machine learning system (LightGBM, Random Forest) to forecast residential property energy consumption, directly supporting the bank's global ESG compliance targets.</li>
+    </ul>
+  </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">Jul 2021 – Jul 2022</span>
+    <h3 class="cv-title" data-i18n="cv.db.analyst.title">Analyst</h3>
+    <p class="cv-org">Deutsche Bank Group · Pune, India</p>
+    <ul class="cv-points" data-i18n="cv.db.analyst.points">
+      <li>Slashed trading book processing time by over 2 hours per book by deploying a predictive machine learning model estimating expected computational completion times.</li>
+      <li>Engineered a highly concurrent microservice architecture capable of processing over 1,000,000 daily trade events with low latency.</li>
+      <li>Provisioned and maintained a high-throughput, on-premise PostgreSQL database cluster utilizing Docker and OpenShift.</li>
+    </ul>
+  </div>
+  <div class="cv-entry">
+    <span class="margin-meta cv-when">Apr–Jun 2020</span>
+    <h3 class="cv-title" data-i18n="cv.pulse.title">Software Engineer Intern</h3>
+    <p class="cv-org">Pulse Secure LLC · Bengaluru, India</p>
+    <ul class="cv-points" data-i18n="cv.pulse.points">
+      <li>Developed a Deep LSTM neural network in TensorFlow to identify anomalous behavior and insider threats from enterprise log data, benchmarking against the CERT dataset.</li>
+      <li>Shipped a Node.js web application for centralized log visualization, significantly accelerating debugging workflows for the engineering team.</li>
+    </ul>
   </div>
 </section>

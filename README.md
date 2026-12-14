@@ -9,15 +9,14 @@ Designed for a graduate student in AI (UdeM · Mila).
 ├── _config.yml               # site settings, author, nav
 ├── Gemfile                   # Jekyll + plugins
 ├── index.html                # about / landing page
-├── _layouts/                 # default, page, post, note
-├── _includes/                # head, header, footer
-├── _pages/                   # publications, projects, cv, blog, notes
-├── _posts/                   # blog posts (YYYY-MM-DD-slug.md)
-├── _notes/                   # lecture-notes collection
+├── _layouts/                 # default, page, post
+├── _includes/                # head, site-nav (links under each title), footer
+├── _pages/                   # publications, projects, cv, research questions (hidden)
+├── _posts/                   # research write-ups (YYYY-MM-DD-slug.md)
 ├── _data/publications.yml    # structured list of papers
 ├── assets/
 │   ├── css/main.scss         # all styles
-│   ├── img/                  # profile.jpg lives here
+│   ├── img/                  # profile.JPG lives here
 │   └── pdf/                  # cv.pdf lives here
 ```
 
@@ -40,26 +39,25 @@ Then open http://localhost:4000.
 ## Customising
 
 - **Identity:** edit the `author:` block in `_config.yml`.
-- **Profile photo:** drop a square JPG at `assets/img/profile.jpg`.
+- **Profile photo:** `assets/img/profile.JPG`, a 4:5 portrait (600 × 750 is plenty).
 - **CV PDF:** drop your CV at `assets/pdf/cv.pdf`.
 - **Publications:** add entries to `_data/publications.yml`. The `authors`
   field accepts HTML, so wrap your name in `<span class='me'>…</span>` to
   highlight it.
 - **Projects:** edit `_pages/projects.md` (plain HTML grid).
 - **CV timeline:** edit `_pages/cv.md`.
-- **Blog posts:** add Markdown files to `_posts/` using
-  `YYYY-MM-DD-slug.md`.
-- **Lecture notes:** add Markdown files to `_notes/` with a `course:` and
-  `order:` field in the front matter.
+- **Research write-ups:** add Markdown files to `_posts/` using
+  `YYYY-MM-DD-slug.md`, then link one from its research entry with
+  `page:` in `_data/publications.yml`.
 - **Colours &amp; typography:** edit the CSS variables at the top of
   `assets/css/main.scss`.
-- **Dark mode:** toggle is built in (◐ button in the header); preference
+- **Dark mode:** toggle is built in (◐ button in the links line under each page title); preference
   persists via `localStorage`.
 
 ## Optional niceties
 
 - **MathJax / KaTeX:** add a `<script>` in `_includes/head.html` to
-  render $\LaTeX$ in notes and posts.
+  render $\LaTeX$ in posts.
 - **BibTeX export:** point `pub.bibtex` at an `.bib` file in
   `assets/bib/`.
 - **Google Analytics / Plausible:** add the snippet at the bottom of

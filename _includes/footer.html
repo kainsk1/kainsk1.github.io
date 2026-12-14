@@ -1,6 +1,15 @@
 <footer class="site-footer">
-  <div class="site-footer-inner">
-    <span>© {{ 'now' | date: "%Y" }} {{ site.author.name }}</span>
-    <span>Built with <a href="https://jekyllrb.com">Jekyll</a> using <a href="https://github.com/clayh53/tufte-jekyll">Tufte</a> theme · Last updated {{ site.time | date: "%b %Y" }}</span>
+  <hr class="slender">
+  <ul class="footer-links">
+    <li><a href="mailto:{{ site.author.email }}" title="Email"><span class="icon-mail3" aria-hidden="true"></span><span class="visually-hidden">Email</span></a></li>
+    {% if site.author.github %}<li><a href="{{ site.author.github }}" title="GitHub"><span class="icon-github" aria-hidden="true"></span><span class="visually-hidden">GitHub</span></a></li>{% endif %}
+    {% if site.author.linkedin %}<li><a href="{{ site.author.linkedin }}" title="LinkedIn"><span class="icon-linkedin" aria-hidden="true"></span><span class="visually-hidden">LinkedIn</span></a></li>{% endif %}
+    {% if site.author.scholar %}<li><a href="{{ site.author.scholar }}" title="Google Scholar"><span class="icon-google2" aria-hidden="true"></span><span class="visually-hidden">Google Scholar</span></a></li>{% endif %}
+    {% if site.author.twitter %}<li><a href="{{ site.author.twitter }}" title="Twitter"><span class="icon-twitter" aria-hidden="true"></span><span class="visually-hidden">Twitter</span></a></li>{% endif %}
+    <li><a href="{{ '/feed.xml' | relative_url }}" title="RSS feed"><span class="icon-rss2" aria-hidden="true"></span><span class="visually-hidden">RSS feed</span></a></li>
+  </ul>
+  <div class="credits">
+    <span>&copy; {{ 'now' | date: "%Y" }} &nbsp;{{ site.author.name | upcase }}</span><br>
+    <span><span data-i18n="footer.built">Built with <a href="https://jekyllrb.com">Jekyll</a> using the <a href="https://github.com/clayh53/tufte-jekyll">Tufte</a> theme, with help from Claude</span><span class="sep" aria-hidden="true">·</span>Last updated {{ site.time | date: "%b %Y" }}</span>
   </div>
 </footer>

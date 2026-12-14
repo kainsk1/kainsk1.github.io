@@ -1,0 +1,1 @@
+<span class="print-footer">{% assign pf_title = page.title | default: site.title %}{{ pf_title }}{% if page.date %} - {{ page.date | date: "%B %-d, %Y" }}{% endif %}{% unless pf_title == site.author.name %} - {{ site.author.name }}{% endunless %}</span>

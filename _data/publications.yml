@@ -1,23 +1,39 @@
 # Research projects treated as publications (ongoing + completed)
 
+- title: "Learning to Cooperate in Social Dilemmas using Probabilistic Inference"
+  authors: "<span class='me'>Kains Kavuluri</span>"
+  venue: "Probabilistic Graphical Models course project · Université de Montréal, 2026"
+  badge: ongoing
+  year: 2026
+  note: "We treat multi-turn general-sum games as probabilistic graphical models, with the opponent's true policy parameters as a hidden state. The agent's objective and policy are derived by variational inference. Modeled a theory-of-mind opponent that learns from the agent's actions and assumes the agent learns from its own without any assumptions about the opponent. In iterated prisoner's dilemma experiments, the agent ranks above <a href='https://arxiv.org/abs/2406.14662'>Advantage Alignment</a> and <a href='https://proceedings.iclr.cc/paper_files/paper/2024/file/402542c2341e5d2eadc1dd0891275901-Paper-Conference.pdf'>LOQA</a>."
+
+- title: "Corrected-Context Targets for On-Policy Distillation"
+  authors: "<span class='me'>Kains Kavuluri</span>"
+  venue: "Summer research project · 2026"
+  year: 2026
+  note: "When the student generates a token the teacher has never encountered (out-of-distribution), it is problematic to rely on the teacher's evaluation of that token's quality. The teacher reads a repaired prefix while the student keeps its own. This yielded a formulation where reverse KL could blow up in theory, while forward KL would be provably bounded. Post-trained using this intervention on synthetic data, and math reasoning data (GSM8k, AIME). This method improved over regular OPD formulation in math reasoning benchmarks."
+  page: "/blog/2026/corrected-context-opd/"
+
+- title: "Teaching LLMs to Design Manufacturable CAD with Verifiable RL"
+  authors: "<span class='me'>Kains Kavuluri</span>"
+  venue: "Under review at ICLR 2027"
+  year: 2026
+  note: "Framed manufacturable CAD generation as an RL with verifiable rewards problem. Built a deterministic reward from Design for Manufacturability (DFM) rules, checked directly on the generated 3D geometry, instead of an LLM judge that is opaque and prone to reward hacking. Fine-tuned an LLM with GRPO and a cyclic soft curriculum: difficulty rises smoothly over 1,000 steps, then resets, for 3 cycles. The model learned targeted geometric fixes that remove specific DFM violations, raising manufacturability score. As a side effect, the validity of generated CAD models also improved significantly beyond the state of the art."
+  openreview: "https://openreview.net/forum?id=kA7YZJziRc"
+  page: "/blog/2026/rlvr-cad/"
+
 - title: "Discrete Diffusion for Molecular Generation with RL and Natural Language Steering"
   authors: "<span class='me'>Kains Kavuluri</span>"
   venue: "Université de Montréal, April 2026"
-  badge: ongoing
   year: 2026
-  note: "Learns drug-like molecule representations through discrete masked diffusion over SELFIES, with <span class='num'>100%</span> chemical validity by construction. REINFORCE with per-step gradient accumulation steers generation toward desired properties, improving drug-likeness by <span class='num'>12.8%</span>. Natural language conditioning via SciBERT cross-attention reaches <span class='num'>76%</span> of SOTA at <span class='num'>15%</span> of the parameter count."
+  note: "The motivation for this project was the compounding errors in autoregressive models, which makes modelling molecule representations harder than language modelling. So, we pivoted to discrete diffusion models, which can correct earlier mistakes with new evidence later during generation. We then post-train the model to improve the drug-likeness score (QED) and improve the quality of generated molecules. Finally, we reached a QED score of <span class='num'>0.84</span> with scaffold diversity of <span class='num'>94%</span>. Compared to a <span class='num'>112M</span>-parameter autoregressive baseline, our model performs almost as well with significantly fewer parameters (<span class='num'>27M</span>)."
+  code: "https://github.com/kainspraveen/marl-drug-discovery"
   page: "/blog/2026/morpheus/"
-
-- title: "Reinforcement Learning in Non-Stationary Environments: Loss of plasticity and evolutionary remedies"
-  authors: "<span class='me'>Kains Kavuluri</span>"
-  venue: "Ongoing research · Mila, 2025–present"
-  badge: ongoing
-  year: 2025
-  note: "Investigating the loss of plasticity phenomenon in deep RL agents and experimenting with evolutionary algorithms to overcome it."
 
 - title: "Progressive Conformer for Image Classification"
   authors: "<span class='me'>Kains Kavuluri</span>"
   venue: "NIT Karnataka, 2021"
   badge: thesis
   year: 2021
-  note: "A hybrid architecture combining Transformers and CNNs at the attention level for progressive feature learning in image classification."
+  note: "A hybrid architecture combining Transformers and CNNs at the attention level for progressive feature learning."
+  code: "https://github.com/kainspraveen/Local-Global-Attention-Network/blob/main/progresssive_training.ipynb"
