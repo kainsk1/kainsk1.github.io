@@ -19,7 +19,7 @@ const TRANSLATIONS = {
     "nav.questions":    "Questions",
 
     /* ── Home / About ── */
-    "home.affil":       "MSc student · Université de Montréal &amp; Mila · Montréal, QC",
+    "home.affil":       "MSc student · Université de Montréal &amp; Mila",
     "home.address":     "Mila – Quebec AI Institute<br>6666 St-Urbain, #200<br>Montréal / <span lang=\"moh\" title=\"Kanien'kéha (Mohawk) name for Montréal\">Tiohtià:ke</span>, Canada",
     "home.bio":         "I'm a Master's student in Computer Science (AI) at <a href=\"https://diro.umontreal.ca/\">Université de Montréal</a> and <a href=\"https://mila.quebec/\">Mila - Quebec Artificial Intelligence Institute</a>. My research goal is to understand <strong>how AI systems learn from each other</strong>. With AI-generated content diffusing into every corner of the internet and beyond, and with agents interacting with each other both directly and indirectly, understanding these dynamics is necessary to push capabilities to greater heights safely. Before coming to Mila, I spent 4 years at <a href='https://www.db.com'>Deutsche Bank</a> as a Machine Learning Engineer and Data Scientist. My main contribution, <a href='https://cloud.google.com/blog/topics/financial-services/deutsche-bank-delivers-ai-powered-financial-research-with-db-lumina'>DBLumina</a>, was showcased in the Google Cloud Next 2025 keynote presentation. I hold a Bachelor's in Information Technology from <a href=\"https://www.nitk.ac.in/\">NIT Karnataka</a>.",
     "home.news":        "News",
@@ -98,7 +98,7 @@ const TRANSLATIONS = {
     "nav.questions":    "Questions",
 
     /* ── Home / About ── */
-    "home.affil":       "Étudiant à la maîtrise · Université de Montréal &amp; Mila · Montréal, QC",
+    "home.affil":       "Étudiant à la maîtrise · Université de Montréal &amp; Mila",
     "home.address":     "Mila – Institut québécois d'IA<br>6666, rue St-Urbain, bureau 200<br>Montréal / <span lang=\"moh\" title=\"Nom kanien'kéha (mohawk) de Montréal\">Tiohtià:ke</span>, Canada",
     "home.bio":         "Je suis étudiant à la maîtrise en informatique (IA) à l'<a href=\"https://diro.umontreal.ca/\">Université de Montréal</a> et à <a href=\"https://mila.quebec/\">Mila, l'Institut québécois d'intelligence artificielle</a>. Mon objectif de recherche est de comprendre <strong>comment les systèmes d'IA apprennent les uns des autres</strong>. Alors que le contenu généré par l'IA se diffuse dans tous les recoins d'Internet et au-delà, et que les agents interagissent entre eux directement et indirectement, comprendre ces dynamiques est nécessaire pour porter les capacités vers de nouveaux sommets, en toute sécurité. Avant d'arriver à Mila, j'ai passé 4 ans à la <a href='https://www.db.com'>Deutsche Bank</a> comme ingénieur en apprentissage automatique et scientifique des données. Ma principale contribution, <a href='https://cloud.google.com/blog/topics/financial-services/deutsche-bank-delivers-ai-powered-financial-research-with-db-lumina'>DBLumina</a>, a été présentée lors de la conférence d'ouverture de Google Cloud Next 2025. Je suis titulaire d'un B.Tech. en technologies de l'information du <a href=\"https://www.nitk.ac.in/\">NIT Karnataka</a>.",
     "home.news":        "Actualités",

@@ -145,7 +145,15 @@ address.home-address {
 
 /* ── News ───────────────────────────────────────────────────────────────── */
 
-.news p.news-item { margin-top: 1rem; }
+// Each date hangs in a column of its own, so every item's text starts at the
+// same point and wrapped lines return under the text, not under the date.
+.news p.news-item {
+  display: grid;
+  grid-template-columns: 5.4em 1fr;   // the widest date ("May 2026") is ~5.1em
+  column-gap: 0.7em;
+  align-items: baseline;
+  margin-top: 1.3rem;
+}
 .news p.news-item:first-child { margin-top: 1.4rem; }
 
 .news-date {
@@ -153,7 +161,8 @@ address.home-address {
   font-variant: small-caps;
   letter-spacing: 0.05em;
   font-size: 1.12em;
-  margin-right: 0.35em;
+  white-space: nowrap;
+  color: var(--muted);   // the grey used for dates elsewhere, so the item text leads
 }
 
 /* ── Research entries ───────────────────────────────────────────────────── */
