@@ -33,14 +33,11 @@
   --hl-regex:   #7fcf8f;
 }
 
+// Dark only when chosen with the theme toggle (see _tufte-settings.scss).
 :root[data-theme="dark"] { @include hl-dark; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { @include hl-dark; }
-}
 @media print {
   :root,
-  :root[data-theme="dark"],
-  :root:not([data-theme="light"]) { @include hl-light; }
+  :root[data-theme="dark"] { @include hl-light; }
 }
 
 div.highlighter-rouge, figure.highlight {

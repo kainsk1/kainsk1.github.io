@@ -41,16 +41,12 @@
   --mono:  Consolas, "Liberation Mono", Menlo, Courier, monospace;
 }
 
-// An explicit choice from the theme toggle wins; otherwise follow the OS.
+// Light by default, whatever the OS or browser prefers; dark only when the
+// visitor picks it with the theme toggle (saved as data-theme="dark").
 :root[data-theme="dark"] { @include tufte-dark; }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { @include tufte-dark; }
-}
 
 // Paper is white whatever the screen theme: print always uses the light ink.
 @media print {
   :root,
-  :root[data-theme="dark"],
-  :root:not([data-theme="light"]) { @include tufte-light; }
+  :root[data-theme="dark"] { @include tufte-light; }
 }

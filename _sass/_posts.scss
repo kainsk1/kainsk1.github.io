@@ -272,9 +272,6 @@
   .post-body img:not([src$=".svg"]) { filter: brightness(0.88) contrast(1.05); }
 }
 :root[data-theme="dark"] { @include posts-dark; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { @include posts-dark; }
-}
 
 @media print {
   .post-body figure { display: block; }

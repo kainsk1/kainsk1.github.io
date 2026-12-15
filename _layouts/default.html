@@ -14,18 +14,17 @@
     {% include print-footer.html %}
     {% include footer.html %}
     <script>
-      // Theme toggle — flips whichever theme is showing (saved choice or OS default).
+      // Theme toggle. The site is light unless the visitor has chosen dark
+      // here; the OS/browser dark-mode setting is ignored.
       (function () {
         var root = document.documentElement;
         var btn = document.getElementById('theme-toggle');
         if (!btn) return;
-        var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
         function current() {
-          return root.getAttribute('data-theme') || (mq && mq.matches ? 'dark' : 'light');
+          return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
         }
         function sync() { btn.setAttribute('aria-pressed', current() === 'dark' ? 'true' : 'false'); }
         sync();
-        if (mq && mq.addEventListener) mq.addEventListener('change', sync);
         btn.addEventListener('click', function () {
           var next = current() === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
