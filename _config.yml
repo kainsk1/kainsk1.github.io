@@ -24,6 +24,7 @@ author:
   linkedin: https://www.linkedin.com/in/kainsprav
   twitter:
   cv_pdf: /assets/pdf/cv.pdf
+  show_portrait: false   # true shows assets/img/profile.JPG in the homepage margin
 
 # ----------------------------------------------------------------------------
 # Navigation (keys matched in i18n translations)

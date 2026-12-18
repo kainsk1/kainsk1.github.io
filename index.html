@@ -6,15 +6,18 @@ title: Kains Kavuluri
 <!-- ═══════════════════════════════════════════
      ABOUT
      Name, affiliation (Tufte subtitle), then one line of contact and site
-     links with the language/theme buttons; portrait in the margin, with the
-     office address under it (the city also by its Kanien'kéha name).
+     links with the language/theme buttons; portrait in the margin (switched
+     by author.show_portrait in _config.yml), with the office address under
+     it (the city also by its Kanien'kéha name).
 ════════════════════════════════════════════ -->
 <section id="about" class="page-section home-about">
   <div class="home-intro">
+    {% if site.author.show_portrait %}
     <figure class="home-portrait">
       <img src="{{ '/assets/img/profile.JPG' | relative_url }}"
            alt="Portrait of Kains Kavuluri">
     </figure>
+    {% endif %}
     <h1 class="home-name">Kains Kavuluri</h1>
     <p class="subtitle home-affil" data-i18n="home.affil">MSc student · Université de Montréal &amp; Mila</p>
     {% include site-nav.html contact=true %}
