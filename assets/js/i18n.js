@@ -83,7 +83,7 @@ const TRANSLATIONS = {
     "questions.pi.q3":             "<a href='https://arxiv.org/abs/2406.14662'>AdAlign</a> approximates the opponent policy by dropping the normaliser, which could perhaps be better approximated by using methods like Gibbs sampling or MCMC.",
 
     /* ── Footer ── */
-    "footer.built":     "Built with <a href=\"https://jekyllrb.com\">Jekyll</a> using the <a href=\"https://github.com/clayh53/tufte-jekyll\">Tufte</a> theme, with help from Claude",
+    "footer.built":     "Style based on the <a href=\"https://github.com/clayh53/tufte-jekyll\">Tufte</a> theme and inspired by <a href=\"https://mnoukhov.github.io\">Michael Noukhovitch</a>’s homepage",
   },
 
   fr: {
@@ -162,7 +162,7 @@ const TRANSLATIONS = {
     "questions.pi.q3":             "<a href='https://arxiv.org/abs/2406.14662'>AdAlign</a> approxime la politique de l'adversaire en abandonnant la constante de normalisation, qui pourrait peut-être être mieux approximée par des méthodes comme l'échantillonnage de Gibbs ou MCMC.",
 
     /* ── Footer ── */
-    "footer.built":     "Construit avec <a href=\"https://jekyllrb.com\">Jekyll</a> et le thème <a href=\"https://github.com/clayh53/tufte-jekyll\">Tufte</a>, avec l'aide de Claude",
+    "footer.built":     "Style basé sur le thème <a href=\"https://github.com/clayh53/tufte-jekyll\">Tufte</a> et inspiré du site de <a href=\"https://mnoukhov.github.io\">Michael Noukhovitch</a>",
   }
 };
 
