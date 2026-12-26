@@ -38,6 +38,7 @@ title: Kains Kavuluri
 <section id="news" class="page-section" data-nav-id="about">
   <h2 class="section-heading" data-i18n="home.news">News</h2>
   <div class="news">
+    <p class="news-item"><span class="news-date">Dec 2026</span> <span class="news-text" data-i18n="news.6">Our project page on <a href="https://e-lopz.github.io/social-dilemma-inference/">opponent shaping with probabilistic inference</a> is online, with a playable iterated prisoner's dilemma against our agent.</span></p>
     <p class="news-item"><span class="news-date">Sept 2026</span> <span class="news-text" data-i18n="news.0">Our submission on improving the manufacturability of LLM-generated CAD code using RLVR techniques is <a href="https://openreview.net/forum?id=kA7YZJziRc">under review at ICLR 2027</a>.</span></p>
     <p class="news-item"><span class="news-date">May 2026</span> <span class="news-text" data-i18n="news.1">Joined CRIM as a research intern under the supervision of Marc Queudot, working on generating manufacturable CAD models from LLMs.</span></p>
     <p class="news-item"><span class="news-date">Sept 2025</span> <span class="news-text" data-i18n="news.2">Started MSc at UdeM &amp; Mila (GPA 4.2/4.3).</span></p>
@@ -59,16 +60,18 @@ title: Kains Kavuluri
       <div class="pub">
         <p class="pub-title">
           <span class="margin-meta pub-meta"><span class="pub-year">{{ pub.year }}</span>{% if pub.badge %} <span class="pub-badge badge-{{ pub.badge }}">{{ pub.badge | upcase }}</span>{% endif %}</span>
-          {% if pub.page %}<a href="{{ pub.page | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
+          {% if pub.page %}<a href="{{ pub.page | relative_url }}">{{ pub.title }}</a>{% elsif pub.website %}<a href="{{ pub.website }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}
         </p>
         <p class="pub-byline"><span class="pub-authors">{{ pub.authors }}</span>, <span class="pub-venue">{{ pub.venue }}</span></p>
         {% if pub.note %}<p class="pub-note">{{ pub.note }}</p>{% endif %}
-        {% if pub.pdf or pub.arxiv or pub.openreview or pub.code or pub.page %}
+        {% if pub.pdf or pub.arxiv or pub.openreview or pub.website or pub.code or pub.poster or pub.page %}
         <p class="pub-links">
           {% if pub.pdf %}<a href="{{ pub.pdf }}">pdf</a>{% endif %}
           {% if pub.arxiv %}<a href="{{ pub.arxiv }}">arXiv</a>{% endif %}
           {% if pub.openreview %}<a href="{{ pub.openreview }}">OpenReview</a>{% endif %}
+          {% if pub.website %}<a href="{{ pub.website }}">project page</a>{% endif %}
           {% if pub.code %}<a href="{{ pub.code }}">code</a>{% endif %}
+          {% if pub.poster %}<a href="{{ pub.poster }}">poster</a>{% endif %}
           {% if pub.page %}<a href="{{ pub.page | relative_url }}">read more</a>{% endif %}
         </p>
         {% endif %}

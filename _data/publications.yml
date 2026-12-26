@@ -5,7 +5,10 @@
   venue: "Probabilistic Graphical Models course project · Université de Montréal, 2026"
   badge: ongoing
   year: 2026
-  note: "We treat multi-turn general-sum games as probabilistic graphical models, with the opponent's true policy parameters as a hidden state. The agent's objective and policy are derived by variational inference. Modeled a theory-of-mind opponent that learns from the agent's actions and assumes the agent learns from its own without any assumptions about the opponent. In iterated prisoner's dilemma experiments, the agent ranks above <a href='https://arxiv.org/abs/2406.14662'>Advantage Alignment</a> and <a href='https://proceedings.iclr.cc/paper_files/paper/2024/file/402542c2341e5d2eadc1dd0891275901-Paper-Conference.pdf'>LOQA</a>."
+  note: "We treat multi-turn general-sum games as probabilistic graphical models, with the opponent's true policy parameters as a hidden state. The agent's objective and policy are derived by variational inference. Modeled a theory-of-mind opponent that learns from the agent's actions and assumes the agent learns from its own without any assumptions about the opponent. In iterated prisoner's dilemma experiments, the agent ranks above <a href='https://arxiv.org/abs/2406.14662'>Advantage Alignment</a>. The same objective scales to high dimensional spatial social dilemmas like commons harvest."
+  website: "https://e-lopz.github.io/social-dilemma-inference/"
+  poster: "https://e-lopz.github.io/social-dilemma-inference/site/poster.pdf"
+  code: "https://github.com/E-Lopz/social-dilemma-inference"
 
 - title: "Corrected-Context Targets for On-Policy Distillation"
   authors: "<span class='me'>Kains Kavuluri</span>"

@@ -28,6 +28,7 @@ const TRANSLATIONS = {
 
     /* ── News items ── */
     "badge.upcoming": "upcoming",
+    "news.6": "Our project page on <a href='https://e-lopz.github.io/social-dilemma-inference/'>opponent shaping with probabilistic inference</a> is online, with a playable iterated prisoner's dilemma against our agent.",
     "news.0": "Our submission on improving the manufacturability of LLM-generated CAD code using RLVR techniques is <a href='https://openreview.net/forum?id=kA7YZJziRc'>under review at ICLR 2027</a>.",
     "news.1": "Joined CRIM as a research intern under the supervision of Marc Queudot, working on generating manufacturable CAD models from LLMs.",
     "news.2": "Started MSc at UdeM &amp; Mila (GPA 4.2/4.3).",
@@ -107,6 +108,7 @@ const TRANSLATIONS = {
 
     /* ── News items ── */
     "badge.upcoming": "à venir",
+    "news.6": "Notre page de projet sur le <a href='https://e-lopz.github.io/social-dilemma-inference/'>façonnement de l'adversaire par inférence probabiliste</a> est en ligne, avec un dilemme du prisonnier itéré jouable contre notre agent.",
     "news.0": "Notre soumission sur l'amélioration de la fabricabilité du code CAO généré par des LLM grâce aux techniques RLVR est <a href='https://openreview.net/forum?id=kA7YZJziRc'>en cours d'évaluation à ICLR 2027</a>.",
     "news.1": "Début d'un stage de recherche au CRIM sous la supervision de Marc Queudot, portant sur la génération de modèles CAO fabricables à partir de LLM.",
     "news.2": "Début de la maîtrise à l'UdeM &amp; Mila (moyenne 4,2/4,3).",
