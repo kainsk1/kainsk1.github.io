@@ -60,7 +60,8 @@ Then open http://localhost:4000.
   render $\LaTeX$ in posts.
 - **BibTeX export:** point `pub.bibtex` at an `.bib` file in
   `assets/bib/`.
-- **Google Analytics / Plausible:** add the snippet at the bottom of
-  `_includes/footer.html`.
+- **Analytics:** set `goatcounter:` in `_config.yml` to your GoatCounter site
+  code. It loads only in production builds; link clicks are sent by
+  `assets/js/analytics.js`.
 
 Have fun.
